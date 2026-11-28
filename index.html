@@ -1119,7 +1119,7 @@ startSharkTV();
   const logo=card.dataset.logo||'';
   const sourceUrl=card.dataset.sourceUrl||card.href||'';
   if(!sourceUrl||sourceUrl==='#')return;
-  save({id:card.dataset.id||sourceUrl,title,poster,logo,sourceUrl,player:'MPV',kind:'movie',resumeUrl:location.origin+'/PELICULAS/'});
+  save({id:card.dataset.id||sourceUrl,title,poster,logo,sourceUrl,player:'SmartTube',kind:'movie',resumeUrl:location.origin+'/PELICULAS/'});
  }
  // Guardar únicamente al activar la carátula: clic o clic nativo generado por Enter/OK.
  // El foco, el movimiento del mando y el paso del ratón no guardan contenido.
@@ -1128,18 +1128,18 @@ startSharkTV();
  
  })();
 </script>
-<script id="sharktv-mpv-routing-v1">
+<script id="sharktv-smarttube-routing-v3">
 (()=> {
- const PACKAGE='is.xyz.mpv';
+ const PACKAGE='com.liskovsoft.smartyoutubetv2.tv';
  function youtube(value){
   try{const u=new URL(value,location.href);const h=u.hostname.toLowerCase();return h==='youtube.com'||h.endsWith('.youtube.com')||h==='youtu.be'||h.endsWith('.youtu.be')}
   catch{return false}
  }
- function openMPV(value){
+ function openSmartTube(value){
   const u=new URL(value,location.href);
   if(!/^https?:$/.test(u.protocol))return;
   const fallback=encodeURIComponent(u.href);
-  const intent='intent://'+u.host+u.pathname+u.search+'#Intent;scheme='+u.protocol.slice(0,-1)+';package='+PACKAGE+';type=video/any;S.browser_fallback_url='+fallback+';end';
+  const intent='intent://'+u.host+u.pathname+u.search+'#Intent;scheme='+u.protocol.slice(0,-1)+';package='+PACKAGE+';S.browser_fallback_url='+fallback+';end';
   if(/Android/i.test(navigator.userAgent))location.href=intent;
   else window.open(u.href,'_blank','noopener');
  }
@@ -1149,11 +1149,11 @@ startSharkTV();
   const url=(card&&(card.dataset.sourceUrl||card.getAttribute('href')))||(anchor&&anchor.href)||'';
   if(!youtube(url))return;
   e.preventDefault();e.stopImmediatePropagation();
-  openMPV(url);
+  openSmartTube(url);
  },true);
  const nativeOpen=window.open;
  window.open=function(url,...args){
-  if(youtube(url)){openMPV(url);return null}
+  if(youtube(url)){openSmartTube(url);return null}
   return nativeOpen.call(window,url,...args);
  };
 })();
