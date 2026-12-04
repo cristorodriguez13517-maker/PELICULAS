@@ -553,10 +553,16 @@ function abrirSmartTube(url){
     if(!url)return;
     try{
         const u=new URL(url,location.href);
-        if(!/^https?:$/.test(u.protocol))throw new Error('URL no válida');
-        // Navegación directa: evita intents de SmartTube con paquete fijo
-        // y ventanas emergentes que algunos navegadores de TV bloquean.
-        location.assign(u.href);
+        if(!/^https?:$/.test(u.protocol) || !/(^|\.)youtube\.com$|(^|\.)youtu\.be$|(^|\.)youtube-nocookie\.com$/i.test(u.hostname)){
+            throw new Error('Enlace de YouTube no válido');
+        }
+        // En la APK nativa dejamos que Android abra SmartTube o YouTube.
+        if(window.SharkAndroid && typeof window.SharkAndroid.openYoutube === 'function'){
+            window.SharkAndroid.openYoutube(u.href);
+            return;
+        }
+        // En navegador normal, Android/iOS pueden derivar el enlace a su app asociada.
+        window.location.href=u.href;
     }catch(err){
         console.error('No se pudo abrir el vídeo:',err);
     }
