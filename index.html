@@ -551,11 +551,15 @@ function getAgeRating(movie) {
 
 function abrirSmartTube(url){
     if(!url)return;
-    try{const u=new URL(url,location.href);if(!/^https?:$/.test(u.protocol))throw new Error('URL no válida');
-      const fallback=encodeURIComponent(u.href);
-      const intent='intent://'+u.host+u.pathname+u.search+'#Intent;scheme='+u.protocol.slice(0,-1)+';package=com.liskovsoft.smartyoutubetv2.tv;S.browser_fallback_url='+fallback+';end';
-      if(/Android/i.test(navigator.userAgent))location.href=intent;else window.open(u.href,'_blank','noopener');
-    }catch(err){console.error('No se pudo abrir SmartTube',err);}
+    try{
+        const u=new URL(url,location.href);
+        if(!/^https?:$/.test(u.protocol))throw new Error('URL no válida');
+        // Navegación directa: evita intents de SmartTube con paquete fijo
+        // y ventanas emergentes que algunos navegadores de TV bloquean.
+        location.assign(u.href);
+    }catch(err){
+        console.error('No se pudo abrir el vídeo:',err);
+    }
 }
 
 /* CREAR CARÁTULAS */
