@@ -553,7 +553,7 @@ function abrirSmartTube(url){
     if(!url)return;
     try{
       const u=new URL(url,location.href);
-      if(u.protocol!=='https:'||!/(^|\\.)youtube(-nocookie)?\\.com$|(^|\\.)youtu\\.be$/i.test(u.hostname)){
+      if(u.protocol!=='https:'||!/(^|[.])youtube(-nocookie)?[.]com$|(^|[.])youtu[.]be$/i.test(u.hostname)){
         throw new Error('URL de YouTube no válida');
       }
 
