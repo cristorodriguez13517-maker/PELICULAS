@@ -1116,8 +1116,8 @@
     "match_status": "no_encontrada",
     "youtube_url": "https://www.youtube.com/watch?v=NO-obDUJLkk",
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:36+00:00",
-    "next_retry_at": "2026-12-05T17:00:36+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:43+00:00",
+    "next_retry_at": "2026-12-06T05:00:43+00:00"
   },
   {
     "youtube_id": "UWOeaSfVJMw",
@@ -1217,8 +1217,8 @@
     "match_status": "no_encontrada",
     "youtube_url": "https://www.youtube.com/watch?v=pdmNUnNZzUk",
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:37+00:00",
-    "next_retry_at": "2026-12-05T17:00:37+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:44+00:00",
+    "next_retry_at": "2026-12-06T05:00:44+00:00"
   },
   {
     "youtube_id": "Y3qGUko24uU",
@@ -1831,8 +1831,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=Mcm_ekhviGo",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:38+00:00",
-    "next_retry_at": "2026-12-05T17:00:38+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:45+00:00",
+    "next_retry_at": "2026-12-06T05:00:45+00:00"
   },
   {
     "youtube_id": "BF_lAB3QrPU",
@@ -1854,8 +1854,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=BF_lAB3QrPU",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:39+00:00",
-    "next_retry_at": "2026-12-05T17:00:39+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:45+00:00",
+    "next_retry_at": "2026-12-06T05:00:45+00:00"
   },
   {
     "youtube_id": "n1wQ_o4MNEU",
@@ -1902,8 +1902,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=joQIpLlz4L0",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:40+00:00",
-    "next_retry_at": "2026-12-05T17:00:40+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:46+00:00",
+    "next_retry_at": "2026-12-06T05:00:46+00:00"
   },
   {
     "youtube_id": "c4gwOLKcgeg",
@@ -2134,8 +2134,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=dNAAGIy4Ngc",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:41+00:00",
-    "next_retry_at": "2026-12-05T17:00:41+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:47+00:00",
+    "next_retry_at": "2026-12-06T05:00:47+00:00"
   },
   {
     "youtube_id": "De_kitufJ80",
@@ -2157,8 +2157,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=De_kitufJ80",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:42+00:00",
-    "next_retry_at": "2026-12-05T17:00:42+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:47+00:00",
+    "next_retry_at": "2026-12-06T05:00:47+00:00"
   },
   {
     "youtube_id": "hnxiFhD1ssY",
@@ -2180,8 +2180,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=hnxiFhD1ssY",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:44+00:00",
-    "next_retry_at": "2026-12-05T17:00:44+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:48+00:00",
+    "next_retry_at": "2026-12-06T05:00:48+00:00"
   },
   {
     "youtube_id": "tNaF5f6bHEg",
@@ -2281,8 +2281,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=Yf0y_NM73RE",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:45+00:00",
-    "next_retry_at": "2026-12-05T17:00:45+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:49+00:00",
+    "next_retry_at": "2026-12-06T05:00:49+00:00"
   },
   {
     "youtube_id": "K77ruIxi_UQ",
@@ -2664,8 +2664,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=AJA7eC0PYlA",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:45+00:00",
-    "next_retry_at": "2026-12-05T17:00:45+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:50+00:00",
+    "next_retry_at": "2026-12-06T05:00:50+00:00"
   },
   {
     "youtube_id": "nqm2QXYuMh4",
@@ -2739,8 +2739,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=r7IETSgbktM",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:46+00:00",
-    "next_retry_at": "2026-12-05T17:00:46+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:50+00:00",
+    "next_retry_at": "2026-12-06T05:00:50+00:00"
   },
   {
     "youtube_id": "y-FFowbOjQA",
@@ -2762,8 +2762,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=y-FFowbOjQA",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:47+00:00",
-    "next_retry_at": "2026-12-05T17:00:47+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:51+00:00",
+    "next_retry_at": "2026-12-06T05:00:51+00:00"
   },
   {
     "youtube_id": "2iFSXdS8zjw",
@@ -3121,8 +3121,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=x28ddkJF0Ys",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:48+00:00",
-    "next_retry_at": "2026-12-05T17:00:48+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:52+00:00",
+    "next_retry_at": "2026-12-06T05:00:52+00:00"
   },
   {
     "youtube_id": "JhdUd4s-R9M",
@@ -3818,8 +3818,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=4LPfvqLYX9c",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:49+00:00",
-    "next_retry_at": "2026-12-05T17:00:49+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:52+00:00",
+    "next_retry_at": "2026-12-06T05:00:52+00:00"
   },
   {
     "youtube_id": "ZypNlAaIUkI",
@@ -3970,8 +3970,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=RIGQeG-iGSI",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:50+00:00",
-    "next_retry_at": "2026-12-05T17:00:50+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:53+00:00",
+    "next_retry_at": "2026-12-06T05:00:53+00:00"
   },
   {
     "youtube_id": "vehwUSFvpPk",
@@ -4095,8 +4095,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=lR6PVR-8Ygg",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:51+00:00",
-    "next_retry_at": "2026-12-05T17:00:51+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:54+00:00",
+    "next_retry_at": "2026-12-06T05:00:54+00:00"
   },
   {
     "youtube_id": "DtI7C8cSIac",
@@ -4117,8 +4117,8 @@
     "match_status": "no_encontrada",
     "youtube_url": "https://www.youtube.com/watch?v=DtI7C8cSIac",
     "matcher_version": 4,
-    "last_tmdb_attempt": "2026-12-05T05:00:53+00:00",
-    "next_retry_at": "2026-12-05T17:00:53+00:00",
+    "last_tmdb_attempt": "2026-12-05T17:00:55+00:00",
+    "next_retry_at": "2026-12-06T05:00:55+00:00",
     "logo_selection_version": 3
   },
   {
@@ -4529,8 +4529,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=Z7tYYau6kF4",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:54+00:00",
-    "next_retry_at": "2026-12-05T17:00:54+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:55+00:00",
+    "next_retry_at": "2026-12-06T05:00:55+00:00"
   },
   {
     "youtube_id": "dv-XLAZAhfw",
@@ -4578,8 +4578,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=muBbpD0iS9Y",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:55+00:00",
-    "next_retry_at": "2026-12-05T17:00:55+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:56+00:00",
+    "next_retry_at": "2026-12-06T05:00:56+00:00"
   },
   {
     "youtube_id": "oaPTmwSyllc",
@@ -4601,8 +4601,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=oaPTmwSyllc",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:56+00:00",
-    "next_retry_at": "2026-12-05T17:00:56+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:57+00:00",
+    "next_retry_at": "2026-12-06T05:00:57+00:00"
   },
   {
     "youtube_id": "C-t9Xz3TVTw",
@@ -5531,8 +5531,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=rvQNQprGHs4",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:57+00:00",
-    "next_retry_at": "2026-12-05T17:00:57+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:58+00:00",
+    "next_retry_at": "2026-12-06T05:00:58+00:00"
   },
   {
     "youtube_id": "tkTM7RN6k2E",
@@ -5712,8 +5712,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=GE6TrtvZ2Fo",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-05T05:00:58+00:00",
-    "next_retry_at": "2026-12-05T17:00:58+00:00"
+    "last_tmdb_attempt": "2026-12-05T17:00:58+00:00",
+    "next_retry_at": "2026-12-06T05:00:58+00:00"
   },
   {
     "youtube_id": "hGZS6dAJerM",
@@ -6012,8 +6012,8 @@
     "match_status": "no_encontrada",
     "youtube_url": "https://www.youtube.com/watch?v=nEDjAPtTWNY",
     "matcher_version": 4,
-    "last_tmdb_attempt": "2026-12-05T05:00:59+00:00",
-    "next_retry_at": "2026-12-05T17:00:59+00:00",
+    "last_tmdb_attempt": "2026-12-05T17:00:59+00:00",
+    "next_retry_at": "2026-12-06T05:00:59+00:00",
     "logo_selection_version": 3
   },
   {
@@ -6612,7 +6612,7 @@
     "title": "Thor: Ragnarok",
     "tmdb_id": 284053,
     "poster": "https://image.tmdb.org/t/p/w500/pGtkLdk4rnF2A3Yz2BHiTgRwMU4.jpg",
-    "logo": "https://image.tmdb.org/t/p/w780/mp1u3U9zdzuxfHhjMcD3tX3LnIA.png",
+    "logo": "https://image.tmdb.org/t/p/w780/28oCTU4qYtmoyHxiBeiKCgMkw8S.png",
     "backdrop": "https://image.tmdb.org/t/p/original/vLmHH8jAy8Jq8uBsLucd3592WGh.jpg",
     "overview": "Thor está preso al otro lado del universo sin su poderoso martillo y se enfrenta a una carrera contra el tiempo. Su objetivo es volver a Asgard y parar el Ragnarok porque significaría la destrucción de su planeta natal y el fin de la civilización Asgardiana a manos de una todopoderosa y nueva amenaza, la implacable Hela. Pero, primero deberá sobrevivir a una competición letal de gladiadores que lo enfrentará a su aliado y compañero en los Vengadores, ¡el Increíble Hulk!",
     "release_date": "2017-10-24",
