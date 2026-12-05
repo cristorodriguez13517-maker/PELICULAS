@@ -553,15 +553,37 @@ function abrirSmartTube(url){
     if(!url)return;
     try{
       const u=new URL(url,location.href);
-      if(u.protocol!=='https:'||!/(^|\.)youtube(-nocookie)?\.com$|(^|\.)youtu\.be$/i.test(u.hostname))throw new Error('URL de YouTube no válida');
+      if(u.protocol!=='https:'||!/(^|\.)youtube(-nocookie)?\.com$|(^|\.)youtu\.be$/i.test(u.hostname)){
+        throw new Error('URL de YouTube no válida');
+      }
+
+      // Si la página está dentro de la app SHARKTV, respetar el puente nativo.
       if(window.SharkAndroid&&typeof window.SharkAndroid.openYoutube==='function'){
         window.SharkAndroid.openYoutube(u.href);
         return;
       }
-      const fallback=encodeURIComponent(u.href);
-      const intent='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=com.liskovsoft.smartyoutubetv2.tv;S.browser_fallback_url='+fallback+';end';
-      if(/Android/i.test(navigator.userAgent))location.href=intent;else window.open(u.href,'_blank','noopener');
-    }catch(err){console.error('No se pudo abrir SmartTube',err);window.open(url,'_blank','noopener');}
+
+      const ua=navigator.userAgent||'';
+      const esTelevisor=/Android TV|Google TV|AFT[A-Z0-9]+|Fire TV|FireTV|BRAVIA|SHIELD Android TV|MiTV|SmartTV/i.test(ua);
+      const esAndroid=/Android/i.test(ua);
+
+      // Televisores: SmartTube. Móviles/tablets Android: app oficial YouTube.
+      if(esAndroid){
+        const paquete=esTelevisor
+          ? 'com.liskovsoft.smartyoutubetv2.tv'
+          : 'com.google.android.youtube';
+        const intent='intent://'+u.host+u.pathname+u.search+
+          '#Intent;scheme=https;package='+paquete+
+          ';S.browser_fallback_url='+encodeURIComponent(u.href)+';end';
+        location.href=intent;
+        return;
+      }
+
+      window.open(u.href,'_blank','noopener');
+    }catch(err){
+      console.error('No se pudo abrir la aplicación de vídeo',err);
+      window.open(url,'_blank','noopener');
+    }
 }
 
 /* CREAR CARÁTULAS */
