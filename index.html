@@ -569,19 +569,8 @@ function abrirSmartTube(url){
       return;
     }
 
-    const ua=navigator.userAgent||'';
-    const esTelevisor=/Android TV|Google TV|AFT[A-Z0-9]+|Fire TV|FireTV|BRAVIA|SHIELD Android TV|MiTV|SmartTV/i.test(ua);
-    if(!/Android/i.test(ua)){
-      alert('La apertura directa en la aplicación está disponible en dispositivos Android.');
-      return;
-    }
-
-    // SmartTube en televisores; YouTube oficial en móviles y tablets.
-    const paquete=esTelevisor?'com.liskovsoft.smartyoutubetv2.tv':'com.google.android.youtube';
-    const intent='intent://'+u.host+u.pathname+u.search+
-      '#Intent;scheme=https;package='+paquete+';end';
-    // Sin fallback web: no abrir el navegador si la app no está instalada.
-    location.href=intent;
+    // En SHARKTV el puente Android abre la aplicación; fuera de la APK se ofrece el enlace web.
+    window.open(u.href,'_blank','noopener');
 }
 
 /* CREAR CARÁTULAS */
