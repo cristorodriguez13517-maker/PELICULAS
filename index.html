@@ -551,39 +551,37 @@ function getAgeRating(movie) {
 
 function abrirSmartTube(url){
     if(!url)return;
+    let u;
     try{
-      const u=new URL(url,location.href);
-      if(u.protocol!=='https:'||!/(^|\\.)youtube(-nocookie)?\\.com$|(^|\\.)youtu\\.be$/i.test(u.hostname)){
+      u=new URL(url,location.href);
+      if(u.protocol!=='https:'||!/(^|\.)youtube(-nocookie)?\.com$|(^|\.)youtu\.be$/i.test(u.hostname)){
         throw new Error('URL de YouTube no válida');
       }
-
-      // Mantener el puente nativo de SHARKTV si está disponible.
-      if(window.SharkAndroid&&typeof window.SharkAndroid.openYoutube==='function'){
-        window.SharkAndroid.openYoutube(u.href);
-        return;
-      }
-
-      const ua=navigator.userAgent||'';
-      const esTelevisor=/Android TV|Google TV|AFT[A-Z0-9]+|Fire TV|FireTV|BRAVIA|SHIELD Android TV|MiTV|SmartTV/i.test(ua);
-      const esAndroid=/Android/i.test(ua);
-
-      // TV/Fire TV: SmartTube. Móviles y tablets Android: YouTube oficial.
-      if(esAndroid){
-        const paquete=esTelevisor
-          ? 'com.liskovsoft.smartyoutubetv2.tv'
-          : 'com.google.android.youtube';
-        const intent='intent://'+u.host+u.pathname+u.search+
-          '#Intent;scheme=https;package='+paquete+
-          ';S.browser_fallback_url='+encodeURIComponent(u.href)+';end';
-        location.href=intent;
-        return;
-      }
-
-      window.open(u.href,'_blank','noopener');
     }catch(err){
-      console.error('No se pudo abrir la aplicación de vídeo',err);
-      window.open(url,'_blank','noopener');
+      console.error('Enlace de YouTube no válido',err);
+      alert('Este enlace de YouTube no es válido.');
+      return;
     }
+
+    // Si SHARKTV ofrece el puente nativo, dejar que Android abra la app.
+    if(window.SharkAndroid&&typeof window.SharkAndroid.openYoutube==='function'){
+      try{window.SharkAndroid.openYoutube(u.href);}catch(err){console.error('No se pudo abrir YouTube',err);alert('No se pudo abrir la aplicación de vídeo.');}
+      return;
+    }
+
+    const ua=navigator.userAgent||'';
+    const esTelevisor=/Android TV|Google TV|AFT[A-Z0-9]+|Fire TV|FireTV|BRAVIA|SHIELD Android TV|MiTV|SmartTV/i.test(ua);
+    if(!/Android/i.test(ua)){
+      alert('La apertura directa en la aplicación está disponible en dispositivos Android.');
+      return;
+    }
+
+    // SmartTube en televisores; YouTube oficial en móviles y tablets.
+    const paquete=esTelevisor?'com.liskovsoft.smartyoutubetv2.tv':'com.google.android.youtube';
+    const intent='intent://'+u.host+u.pathname+u.search+
+      '#Intent;scheme=https;package='+paquete+';end';
+    // Sin fallback web: no abrir el navegador si la app no está instalada.
+    location.href=intent;
 }
 
 /* CREAR CARÁTULAS */
