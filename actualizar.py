@@ -646,6 +646,14 @@ def main():
     # Si falla YouTube, no se modifica el JSON.
     youtube_videos = get_youtube_videos()
 
+    # Una respuesta vacía puede deberse a un fallo o a una consulta incompleta.
+    # No borrar un catálogo completo hasta confirmar una lista válida con contenido.
+    if not youtube_videos and previous:
+        raise SystemExit(
+            "YouTube ha devuelto una lista vacía. "
+            "No se modificará el catálogo para evitar un borrado accidental."
+        )
+
     print(
         f"Vídeos encontrados en YouTube: "
         f"{len(youtube_videos)}"
