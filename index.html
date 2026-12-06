@@ -552,49 +552,26 @@ function abrirSmartTube(url){
     if(!url)return;
     let u;
     try{
-        u=new URL(url,location.href);
-        if(u.protocol!=='https:'||!/(^|\\.)youtube(-nocookie)?\\.com$|(^|\\.)youtu\\.be$/i.test(u.hostname)){
-            throw new Error('URL de YouTube no válida');
-        }
+      u=new URL(url,location.href);
+      if(u.protocol!=='https:'||!/(^|\.)youtube(-nocookie)?\.com$|(^|\.)youtu\.be$/i.test(u.hostname)){
+        throw new Error('URL de YouTube no válida');
+      }
     }catch(err){
-        console.error('Enlace de YouTube no válido',err);
-        alert('Este enlace de YouTube no es válido.');
-        return;
+      console.error('Enlace de YouTube no válido',err);
+      alert('Este enlace de YouTube no es válido.');
+      return;
     }
 
-    // Mantener la apertura nativa que ya funciona dentro de SHARKTV.
+    // Si SHARKTV ofrece el puente nativo, dejar que Android abra la app.
     if(window.SharkAndroid&&typeof window.SharkAndroid.openYoutube==='function'){
-        try{window.SharkAndroid.openYoutube(u.href);}
-        catch(err){console.error('No se pudo abrir YouTube',err);alert('No se pudo abrir la aplicación de vídeo.');}
-        return;
+      try{window.SharkAndroid.openYoutube(u.href);}catch(err){console.error('No se pudo abrir YouTube',err);alert('No se pudo abrir la aplicación de vídeo.');}
+      return;
     }
 
-    abrirAplicacionYouTube(u.href);
+    // En SHARKTV el puente Android abre la aplicación; fuera de la APK se ofrece el enlace web.
+    window.open(u.href,'_blank','noopener');
 }
 
-function abrirAplicacionYouTube(videoUrl){
-    const u=new URL(videoUrl,location.href);
-    const id=u.searchParams.get('v') ||
-        (u.hostname==='youtu.be'?u.pathname.slice(1):'');
-    if(!id){window.location.href=videoUrl;return;}
-
-    const watchUrl='https://www.youtube.com/watch?v='+encodeURIComponent(id);
-    const esAndroid=/Android|AFT[A-Z0-9]+|Fire TV|Silk/i.test(navigator.userAgent);
-
-    if(!esAndroid){
-        window.open(watchUrl,'_blank','noopener');
-        return;
-    }
-
-    // Un solo Intent dentro del gesto del mando: deja que Fire OS/Android
-    // elija la app asociada a YouTube (YouTube o SmartTube).
-    const fallback=encodeURIComponent(watchUrl);
-    const intent='intent://www.youtube.com/watch?v='+encodeURIComponent(id)+
-        '#Intent;scheme=https;action=android.intent.action.VIEW;'+
-        'category=android.intent.category.BROWSABLE;'+
-        'S.browser_fallback_url='+fallback+';end';
-    window.location.href=intent;
-}
 /* CREAR CARÁTULAS */
 
 function renderMovies() {
