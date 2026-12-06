@@ -573,46 +573,27 @@ function abrirSmartTube(url){
 }
 
 function abrirAplicacionYouTube(videoUrl){
-    const esTVAndroid=/(Android|AFT[A-Z0-9]+|Fire TV|Silk)/i.test(navigator.userAgent);
-    if(!esTVAndroid){
-        window.open(videoUrl,'_blank','noopener');
+    const u=new URL(videoUrl,location.href);
+    const id=u.searchParams.get('v') ||
+        (u.hostname==='youtu.be'?u.pathname.slice(1):'');
+    if(!id){window.location.href=videoUrl;return;}
+
+    const watchUrl='https://www.youtube.com/watch?v='+encodeURIComponent(id);
+    const esAndroid=/Android|AFT[A-Z0-9]+|Fire TV|Silk/i.test(navigator.userAgent);
+
+    if(!esAndroid){
+        window.open(watchUrl,'_blank','noopener');
         return;
     }
 
-    // YouTube primero (Fire TV y Android TV); SmartTube después.
-    const paquetes=[
-        'com.amazon.firetv.youtube',
-        'com.google.android.youtube.tv',
-        'com.google.android.youtube',
-        'org.smarttube.stable',
-        'org.smarttube.beta',
-        'com.liskovsoft.smarttubetv.beta',
-        'com.liskovsoft.smarttubetv'
-    ];
-    let indice=0;
-    let appAbierta=false;
-
-    const marcarAppAbierta=()=>{appAbierta=true;};
-    document.addEventListener('visibilitychange',()=>{
-        if(document.visibilityState==='hidden')marcarAppAbierta();
-    },{once:true});
-    window.addEventListener('pagehide',marcarAppAbierta,{once:true});
-
-    const intentarSiguiente=()=>{
-        if(appAbierta||document.visibilityState==='hidden')return;
-        if(indice>=paquetes.length){
-            // Si no hay ninguna aplicación compatible, conservar reproducción web.
-            window.location.href=videoUrl;
-            return;
-        }
-        const paquete=paquetes[indice++];
-        const intent='intent://www.youtube.com/watch?v='+encodeURIComponent(
-            new URL(videoUrl).searchParams.get('v')||''
-        )+'#Intent;scheme=https;package='+paquete+';end';
-        window.location.href=intent;
-        setTimeout(intentarSiguiente,1100);
-    };
-    intentarSiguiente();
+    // Un solo Intent dentro del gesto del mando: deja que Fire OS/Android
+    // elija la app asociada a YouTube (YouTube o SmartTube).
+    const fallback=encodeURIComponent(watchUrl);
+    const intent='intent://www.youtube.com/watch?v='+encodeURIComponent(id)+
+        '#Intent;scheme=https;action=android.intent.action.VIEW;'+
+        'category=android.intent.category.BROWSABLE;'+
+        'S.browser_fallback_url='+fallback+';end';
+    window.location.href=intent;
 }
 /* CREAR CARÁTULAS */
 
