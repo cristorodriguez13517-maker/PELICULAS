@@ -552,26 +552,68 @@ function abrirSmartTube(url){
     if(!url)return;
     let u;
     try{
-      u=new URL(url,location.href);
-      if(u.protocol!=='https:'||!/(^|\.)youtube(-nocookie)?\.com$|(^|\.)youtu\.be$/i.test(u.hostname)){
-        throw new Error('URL de YouTube no válida');
-      }
+        u=new URL(url,location.href);
+        if(u.protocol!=='https:'||!/(^|\\.)youtube(-nocookie)?\\.com$|(^|\\.)youtu\\.be$/i.test(u.hostname)){
+            throw new Error('URL de YouTube no válida');
+        }
     }catch(err){
-      console.error('Enlace de YouTube no válido',err);
-      alert('Este enlace de YouTube no es válido.');
-      return;
+        console.error('Enlace de YouTube no válido',err);
+        alert('Este enlace de YouTube no es válido.');
+        return;
     }
 
-    // Si SHARKTV ofrece el puente nativo, dejar que Android abra la app.
+    // Mantener la apertura nativa que ya funciona dentro de SHARKTV.
     if(window.SharkAndroid&&typeof window.SharkAndroid.openYoutube==='function'){
-      try{window.SharkAndroid.openYoutube(u.href);}catch(err){console.error('No se pudo abrir YouTube',err);alert('No se pudo abrir la aplicación de vídeo.');}
-      return;
+        try{window.SharkAndroid.openYoutube(u.href);}
+        catch(err){console.error('No se pudo abrir YouTube',err);alert('No se pudo abrir la aplicación de vídeo.');}
+        return;
     }
 
-    // En SHARKTV el puente Android abre la aplicación; fuera de la APK se ofrece el enlace web.
-    window.open(u.href,'_blank','noopener');
+    abrirAplicacionYouTube(u.href);
 }
 
+function abrirAplicacionYouTube(videoUrl){
+    const esTVAndroid=/(Android|AFT[A-Z0-9]+|Fire TV|Silk)/i.test(navigator.userAgent);
+    if(!esTVAndroid){
+        window.open(videoUrl,'_blank','noopener');
+        return;
+    }
+
+    // YouTube primero (Fire TV y Android TV); SmartTube después.
+    const paquetes=[
+        'com.amazon.firetv.youtube',
+        'com.google.android.youtube.tv',
+        'com.google.android.youtube',
+        'org.smarttube.stable',
+        'org.smarttube.beta',
+        'com.liskovsoft.smarttubetv.beta',
+        'com.liskovsoft.smarttubetv'
+    ];
+    let indice=0;
+    let appAbierta=false;
+
+    const marcarAppAbierta=()=>{appAbierta=true;};
+    document.addEventListener('visibilitychange',()=>{
+        if(document.visibilityState==='hidden')marcarAppAbierta();
+    },{once:true});
+    window.addEventListener('pagehide',marcarAppAbierta,{once:true});
+
+    const intentarSiguiente=()=>{
+        if(appAbierta||document.visibilityState==='hidden')return;
+        if(indice>=paquetes.length){
+            // Si no hay ninguna aplicación compatible, conservar reproducción web.
+            window.location.href=videoUrl;
+            return;
+        }
+        const paquete=paquetes[indice++];
+        const intent='intent://www.youtube.com/watch?v='+encodeURIComponent(
+            new URL(videoUrl).searchParams.get('v')||''
+        )+'#Intent;scheme=https;package='+paquete+';end';
+        window.location.href=intent;
+        setTimeout(intentarSiguiente,1100);
+    };
+    intentarSiguiente();
+}
 /* CREAR CARÁTULAS */
 
 function renderMovies() {
