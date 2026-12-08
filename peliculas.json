@@ -11384,5 +11384,28 @@
     "matcher_version": 4,
     "logo_selection_version": 3,
     "last_tmdb_attempt": "2026-11-23T20:51:54+00:00"
+  },
+  {
+    "youtube_id": "8QW03BOYyCg",
+    "youtube_title": "Así se hizo La maldición del hombre lobo (2022) [DOCUMENTAL] 4K 2160p",
+    "description": "",
+    "published_at": "2026-10-25T10:44:54Z",
+    "matcher_version": 4,
+    "title": "Así se hizo La maldición del hombre lobo (2022)",
+    "tmdb_id": null,
+    "poster": null,
+    "logo": null,
+    "backdrop": null,
+    "overview": "",
+    "release_date": "",
+    "runtime": null,
+    "genres": [],
+    "quality": "4K",
+    "age_rating": "",
+    "match_status": "no_encontrada",
+    "youtube_url": "https://www.youtube.com/watch?v=8QW03BOYyCg",
+    "logo_selection_version": 3,
+    "last_tmdb_attempt": "2026-12-08T07:00:38+00:00",
+    "next_retry_at": "2026-12-08T19:00:38+00:00"
   }
 ]
