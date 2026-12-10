@@ -11433,5 +11433,29 @@
     "matcher_version": 4,
     "logo_selection_version": 3,
     "last_tmdb_attempt": "2026-11-23T20:51:54+00:00"
+  },
+  {
+    "youtube_id": "xCDXI-QkRTI",
+    "youtube_title": "Scorpion (2026) Full HD 1080p",
+    "description": "",
+    "published_at": "2026-12-10T19:25:36Z",
+    "matcher_version": 4,
+    "title": "Scorpion",
+    "tmdb_id": 1767284,
+    "poster": "https://image.tmdb.org/t/p/w780/dOO8M71ROj5V8gsC2O2gRt52YDV.jpg",
+    "logo": "",
+    "backdrop": "https://image.tmdb.org/t/p/original/4HGguU2fNzhw3GRa1KQ6vGiHLWB.jpg",
+    "overview": "Un asesino de la CIA pasa a la clandestinidad tras cargar con la culpa de una misión fallida. Para proteger a su hija, debe acabar con el jefe de la agencia que le tendió la trampa.",
+    "release_date": "2026-11-26",
+    "runtime": 90,
+    "genres": [
+      "Suspense"
+    ],
+    "quality": "FHD",
+    "age_rating": "",
+    "match_status": "encontrada",
+    "youtube_url": "https://www.youtube.com/watch?v=xCDXI-QkRTI",
+    "logo_selection_version": 3,
+    "last_tmdb_attempt": "2026-12-10T20:00:40+00:00"
   }
 ]
