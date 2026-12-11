@@ -442,7 +442,7 @@ async function loadMovies() {
 
     try {
         // Reutilizar la caché HTTP al volver al catálogo.
-        const response = await fetch('./peliculas.json', {cache: 'default'});
+        const response = await fetch('./peliculas.json', {cache: 'no-store'});
 
         if (!response.ok) {
             throw new Error('HTTP ' + response.status);
