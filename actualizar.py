@@ -119,6 +119,8 @@ def get_youtube_videos():
                 "youtube_title": title,
                 "description": snippet.get("description", ""),
                 "published_at": snippet.get("publishedAt", ""),
+                # Posición real dentro de la playlist (empieza en 0).
+                "playlist_position": int(snippet.get("position", len(videos))),
             })
 
         page_token = data.get("nextPageToken")
@@ -126,6 +128,9 @@ def get_youtube_videos():
         if not page_token:
             break
 
+    # No depender del orden accidental de la respuesta/paginación:
+    # ordenar explícitamente por la posición de la playlist.
+    videos.sort(key=lambda item: item["playlist_position"])
     return videos
 
 
@@ -768,15 +773,11 @@ def main():
                 if old_entry.get(field):
                     merged[field] = old_entry[field]
 
-            # Conservar las imágenes anteriores cuando existan.
-            # Así TMDB no reemplaza una imagen que ya tenías puesta.
-            for field in ("poster", "logo", "backdrop"):
-                old_image = old_entry.get(field)
-
-                if field == "logo":
-                    continue
-                if old_image:
-                    merged[field] = old_image
+            # Conservar una imagen anterior solo si TMDB no ha devuelto
+            # una nueva. Nunca sobrescribir una carátula recién obtenida.
+            for field in ("poster", "backdrop"):
+                if not merged.get(field) and old_entry.get(field):
+                    merged[field] = old_entry[field]
 
             merged["logo_selection_version"] = 3
 
