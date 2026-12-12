@@ -772,7 +772,14 @@ function openSearch(){
     selectedMovie = null;
     searchInput.value='';
     searchInput.classList.add('active');
-    searchInput.focus();
+    // Esperar a que el campo termine de desplegarse antes de abrir el teclado.
+    requestAnimationFrame(function(){
+        setTimeout(function(){
+            if(searchInput.classList.contains('active')){
+                searchInput.focus({preventScroll:true});
+            }
+        }, 250);
+    });
     filterMovies();
 
 }
