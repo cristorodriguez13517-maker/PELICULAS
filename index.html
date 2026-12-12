@@ -999,16 +999,10 @@ function filterMovies() {
     let firstMatch = null;
 
     cards.forEach((card,index) => {
-        const text = normalizarTextoBusqueda([
-            card.dataset.title,
-            card.dataset.year,
-            card.dataset.genres,
-            card.dataset.quality,
-            card.dataset.age,
-            card.dataset.overview
-        ].join(' '));
+        const titleText = normalizarTextoBusqueda(card.dataset.title || '');
+        const titleWords = titleText.split(/\s+/).filter(Boolean);
 
-        const matches = query.length ? query.every(word => text.includes(word))  : (!searchInput.classList.contains('active') || index < getColumns());
+        const matches = query.length ? query.every(word => titleWords.some(titleWord => titleWord.startsWith(word)))  : (!searchInput.classList.contains('active') || index < getColumns());
         card.hidden = !matches;
         if (matches) {
             card.style.removeProperty('display');
