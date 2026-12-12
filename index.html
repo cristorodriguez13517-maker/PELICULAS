@@ -912,7 +912,7 @@ searchInput.addEventListener('keyup', filterMovies);
 searchInput.addEventListener('change', filterMovies);
 searchInput.addEventListener('compositionend', filterMovies);
 
-// Búsqueda en vivo: cubre teclados Fire TV/Android TV que no notifican input por cada letra.
+// Búsqueda en vivo: escucha también las teclas que algunos teclados de TV envían al documento.
 (function(){
     let lastValue = searchInput.value;
     const refresh = function(){
@@ -926,9 +926,9 @@ searchInput.addEventListener('compositionend', filterMovies);
         searchInput.addEventListener(type,()=>setTimeout(refresh,0));
     });
 
-    // Respaldo para mandos/teclados que envían keydown pero no actualizan el input.
-    searchInput.addEventListener('keydown',function(event){
-        if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+    // Captura letras aunque el mando/teclado no dirija el keydown al propio input.
+    document.addEventListener('keydown',function(event){
+        if(!searchInput.classList.contains('active') || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
         const key = event.key;
         if(key !== 'Backspace' && key !== 'Delete' && !(key && key.length === 1)) return;
         const before = searchInput.value;
@@ -945,17 +945,15 @@ searchInput.addEventListener('compositionend', filterMovies);
                 }else{
                     insert = key;
                 }
-                if(from !== to || insert){
-                    searchInput.setRangeText(insert,from,to,'end');
-                }
+                if(from !== to || insert) searchInput.setRangeText(insert,from,to,'end');
             }
             refresh();
         },0);
-    });
+    },true);
 
     window.setInterval(function(){
         if(searchInput.classList.contains('active')) refresh();
-    },100);
+    },80);
 })();
 // sharktv-live-search-value-watch
 
