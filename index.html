@@ -767,15 +767,31 @@ function focusFirstMovie() {
     if (cards.length) focusMovie(cards[0]);
 }
 
-function openSearch() {
-    movieRow.querySelectorAll('.movie.selected').forEach(card => card.classList.remove('selected'));
+function openSearch(){
+    movieRow.querySelectorAll('.movie.selected').forEach(card=>card.classList.remove('selected'));
     selectedMovie = null;
+    searchInput.value='';
     searchInput.classList.add('active');
     searchInput.focus();
     filterMovies();
+    movieRow.querySelectorAll('.movie').forEach(card=>{
+        card.hidden=true;
+        card.style.setProperty('display','none','important');
+        card.setAttribute('aria-hidden','true');
+        card.classList.remove('selected');
+    });
+    sharkVisibleCards=null;
 }
 
-function selectFirstSearchResult(){const card=getVisibleCards()[0];if(!card)return;searchInput.classList.remove('active');searchInput.blur();focusMovie(card);}
+function selectFirstSearchResult(){
+    if(!searchInput.value.trim()){closeSearch();return;}
+    filterMovies();
+    const card=getVisibleCards()[0];
+    if(!card)return;
+    searchInput.classList.remove('active');
+    searchInput.blur();
+    focusMovie(card);
+}
 
 function closeSearch() {
     searchInput.value = '';
@@ -898,12 +914,7 @@ document.addEventListener('keydown', function(event) {
 searchButton.addEventListener('click', openSearch);
 searchInput.addEventListener('input', filterMovies);
 
-searchInput.addEventListener('blur', () => {
-    if (!searchInput.value.trim()) {
-        searchInput.classList.remove('active');
-        filterMovies();
-    }
-});
+
 
 function normalizarTextoBusqueda(valor) {
     return String(valor || '')
