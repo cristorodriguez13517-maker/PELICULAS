@@ -922,7 +922,7 @@ function normalizarTextoBusqueda(valor) {
 }
 
 function filterMovies() {
-    const query = normalizarTextoBusqueda(searchInput.value.trim());
+    const query = normalizarTextoBusqueda(searchInput.value).split(/\s+/).filter(Boolean);
     const cards = [...movieRow.querySelectorAll('.movie')];
     let firstMatch = null;
 
@@ -936,7 +936,7 @@ function filterMovies() {
             card.dataset.overview
         ].join(' '));
 
-        const matches = query ? text.includes(query)  : (!searchInput.classList.contains('active') || index < getColumns());
+        const matches = query.length ? query.every(word => text.includes(word))  : (!searchInput.classList.contains('active') || index < getColumns());
         card.hidden = !matches;
         if (matches) {
             card.style.removeProperty('display');
