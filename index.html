@@ -907,6 +907,10 @@ document.addEventListener('keydown', function(event) {
 
 searchButton.addEventListener('click', openSearch);
 searchInput.addEventListener('input', filterMovies);
+// Actualizar también con teclas del teclado de Android TV y al confirmar texto del teclado en pantalla.
+searchInput.addEventListener('keyup', filterMovies);
+searchInput.addEventListener('change', filterMovies);
+searchInput.addEventListener('compositionend', filterMovies);
 
 
 
