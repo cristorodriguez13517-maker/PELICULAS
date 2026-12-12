@@ -772,14 +772,15 @@ function openSearch() {
     selectedMovie = null;
     searchInput.classList.add('active');
     searchInput.focus();
+    filterMovies();
 }
 
 function selectFirstSearchResult(){const card=getVisibleCards()[0];if(!card)return;searchInput.classList.remove('active');searchInput.blur();focusMovie(card);}
 
 function closeSearch() {
     searchInput.value = '';
-    filterMovies();
     searchInput.classList.remove('active');
+    filterMovies();
     searchInput.blur();
     searchButton.focus({ preventScroll: true });
 }
@@ -900,6 +901,7 @@ searchInput.addEventListener('input', filterMovies);
 searchInput.addEventListener('blur', () => {
     if (!searchInput.value.trim()) {
         searchInput.classList.remove('active');
+        filterMovies();
     }
 });
 
@@ -925,7 +927,7 @@ function filterMovies() {
             card.dataset.overview
         ].join(' '));
 
-        const matches = !!query && text.includes(query);
+        const matches = query ? text.includes(query) : !searchInput.classList.contains('active');
         card.hidden = !matches;
         if (matches) {
             card.style.removeProperty('display');
@@ -966,20 +968,17 @@ async function startSharkTV() {
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
             const cards=Array.from(movieRow.querySelectorAll('.movie'));
-            cards.forEach(card=>{
-                card.hidden=true;
-                card.style.setProperty('display','none','important');
-                card.setAttribute('aria-hidden','true');
-                card.classList.remove('shark-row-hidden','selected');
+            cards.forEach((card,index)=>{
+                card.hidden=false;
+                card.style.removeProperty('display');
+                card.removeAttribute('aria-hidden');
+                card.classList.toggle('shark-row-hidden',Math.floor(index/getColumns())!==0);
+                card.classList.remove('selected');
             });
             movieRow.dataset.visibleRow='0';
             selectedMovie = null;
-            info.classList.remove('visible');
-            header.style.backgroundImage='none';
-            titleElement.replaceChildren();
-            metaElement.textContent='';
-            overviewElement.textContent='';
-            statusElement.hidden=true;
+            const first=cards[0];
+            if(first)renderMovieHeader(first);
         });
     });
 }
