@@ -925,8 +925,15 @@ function filterMovies() {
             card.dataset.overview
         ].join(' '));
 
-        const matches = text.includes(query);
+        const matches = !!query && text.includes(query);
         card.hidden = !matches;
+        if (matches) {
+            card.style.removeProperty('display');
+            card.removeAttribute('aria-hidden');
+        } else {
+            card.style.setProperty('display', 'none', 'important');
+            card.setAttribute('aria-hidden', 'true');
+        }
         if (matches && !firstMatch) firstMatch = card;
     });
 
@@ -958,15 +965,21 @@ async function startSharkTV() {
     await loadMovies();
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-            const cards=Array.from(movieRow.querySelectorAll('.movie:not([hidden])'));
-            cards.forEach((card,index)=>{
-                card.classList.toggle('shark-row-hidden',Math.floor(index/getColumns())!==0);
-                card.classList.remove('selected');
+            const cards=Array.from(movieRow.querySelectorAll('.movie'));
+            cards.forEach(card=>{
+                card.hidden=true;
+                card.style.setProperty('display','none','important');
+                card.setAttribute('aria-hidden','true');
+                card.classList.remove('shark-row-hidden','selected');
             });
             movieRow.dataset.visibleRow='0';
             selectedMovie = null;
-            const first = cards[0];
-            if (first) renderMovieHeader(first);
+            info.classList.remove('visible');
+            header.style.backgroundImage='none';
+            titleElement.replaceChildren();
+            metaElement.textContent='';
+            overviewElement.textContent='';
+            statusElement.hidden=true;
         });
     });
 }
