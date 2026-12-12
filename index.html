@@ -949,6 +949,8 @@ async function startSharkTV() {
     await loadMovies();
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
+            movieRow.querySelectorAll('.movie.selected').forEach(card => card.classList.remove('selected'));
+            selectedMovie = null;
             const first = getVisibleCards()[0];
             if (first) renderMovieHeader(first);
         });
