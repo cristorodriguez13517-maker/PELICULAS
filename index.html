@@ -748,8 +748,16 @@ function scrollToMovie(card) {
 }
 
 function focusMovie(card) {
-    if (!card) return;
+    if (!card || card.hidden) return;
     document.querySelectorAll('.shark-no-initial-frame').forEach(el=>el.classList.remove('shark-no-initial-frame'));
+    const cards=Array.from(movieRow.querySelectorAll('.movie:not([hidden])'));
+    const index=cards.indexOf(card);
+    const cols=getColumns();
+    if(index>=0){
+        const row=Math.floor(index/cols);
+        cards.forEach((item,itemIndex)=>item.classList.toggle('shark-row-hidden',Math.floor(itemIndex/cols)!==row));
+        movieRow.dataset.visibleRow=String(row);
+    }
     card.focus({ preventScroll: true });
     selectMovie(card);
 }
@@ -923,6 +931,7 @@ function filterMovies() {
     });
 
     sharkVisibleCards = cards.filter(card => !card.hidden);
+    cards.forEach(card=>card.classList.remove('shark-row-hidden'));
     sharkLastFocusedRow = -1;
 
     if (selectedMovie) selectedMovie.classList.remove('selected');
@@ -949,9 +958,14 @@ async function startSharkTV() {
     await loadMovies();
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-            movieRow.querySelectorAll('.movie.selected').forEach(card => card.classList.remove('selected'));
+            const cards=Array.from(movieRow.querySelectorAll('.movie:not([hidden])'));
+            cards.forEach((card,index)=>{
+                card.classList.toggle('shark-row-hidden',Math.floor(index/getColumns())!==0);
+                card.classList.remove('selected');
+            });
+            movieRow.dataset.visibleRow='0';
             selectedMovie = null;
-            const first = getVisibleCards()[0];
+            const first = cards[0];
             if (first) renderMovieHeader(first);
         });
     });
@@ -1639,3 +1653,32 @@ startSharkTV();
   }
 }
 </style>
+
+
+<style id="sharktv-row-and-banner-parity">
+#movie-row > .movie.shark-row-hidden,#series-grid > .movie.shark-row-hidden{display:none!important}
+</style>
+<script id="sharktv-row-and-banner-parity-script">
+(function(){
+ function align(){
+  const row=document.querySelector('#movie-row,#series-grid');
+  const header=document.querySelector('.header');
+  const info=document.querySelector('.header-info,#header-info');
+  if(!row||!header||!info)return;
+  const first=Array.from(row.querySelectorAll('.movie:not([hidden]):not(.shark-row-hidden)')).find(card=>card.getClientRects().length);
+  if(!first)return;
+  const left=Math.max(0,first.getBoundingClientRect().left-header.getBoundingClientRect().left);
+  info.style.setProperty('--banner-info-left',left+'px');
+ }
+ let frame=0;
+ function schedule(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;align();});}
+ function start(){
+  const row=document.querySelector('#movie-row,#series-grid');
+  if(row)new MutationObserver(schedule).observe(row,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+  window.addEventListener('resize',schedule,{passive:true});
+  schedule();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ window.addEventListener('load',schedule,{once:true});
+})();
+</script>
