@@ -1212,8 +1212,8 @@
     "match_status": "no_encontrada",
     "youtube_url": "https://www.youtube.com/watch?v=NO-obDUJLkk",
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-15T18:00:33+00:00",
-    "next_retry_at": "2026-12-16T06:00:33+00:00"
+    "last_tmdb_attempt": "2026-12-16T06:00:34+00:00",
+    "next_retry_at": "2026-12-16T18:00:34+00:00"
   },
   {
     "youtube_id": "UWOeaSfVJMw",
@@ -1317,8 +1317,8 @@
     "match_status": "no_encontrada",
     "youtube_url": "https://www.youtube.com/watch?v=pdmNUnNZzUk",
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-15T18:00:34+00:00",
-    "next_retry_at": "2026-12-16T06:00:34+00:00"
+    "last_tmdb_attempt": "2026-12-16T06:00:35+00:00",
+    "next_retry_at": "2026-12-16T18:00:35+00:00"
   },
   {
     "youtube_id": "Y3qGUko24uU",
@@ -1954,8 +1954,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=Mcm_ekhviGo",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-15T18:00:34+00:00",
-    "next_retry_at": "2026-12-16T06:00:34+00:00",
+    "last_tmdb_attempt": "2026-12-16T06:00:36+00:00",
+    "next_retry_at": "2026-12-16T18:00:36+00:00",
     "playlist_position": 73
   },
   {
@@ -1978,8 +1978,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=BF_lAB3QrPU",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-15T18:00:35+00:00",
-    "next_retry_at": "2026-12-16T06:00:35+00:00",
+    "last_tmdb_attempt": "2026-12-16T06:00:36+00:00",
+    "next_retry_at": "2026-12-16T18:00:36+00:00",
     "playlist_position": 74
   },
   {
@@ -2028,8 +2028,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=joQIpLlz4L0",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-15T18:00:36+00:00",
-    "next_retry_at": "2026-12-16T06:00:36+00:00",
+    "last_tmdb_attempt": "2026-12-16T06:00:37+00:00",
+    "next_retry_at": "2026-12-16T18:00:37+00:00",
     "playlist_position": 76
   },
   {
@@ -2269,8 +2269,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=dNAAGIy4Ngc",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-15T18:00:37+00:00",
-    "next_retry_at": "2026-12-16T06:00:37+00:00",
+    "last_tmdb_attempt": "2026-12-16T06:00:38+00:00",
+    "next_retry_at": "2026-12-16T18:00:38+00:00",
     "playlist_position": 85
   },
   {
@@ -2293,8 +2293,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=De_kitufJ80",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-15T18:00:37+00:00",
-    "next_retry_at": "2026-12-16T06:00:37+00:00",
+    "last_tmdb_attempt": "2026-12-16T06:00:39+00:00",
+    "next_retry_at": "2026-12-16T18:00:39+00:00",
     "playlist_position": 86
   },
   {
@@ -2317,8 +2317,8 @@
     "youtube_url": "https://www.youtube.com/watch?v=hnxiFhD1ssY",
     "matcher_version": 4,
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-15T18:00:38+00:00",
-    "next_retry_at": "2026-12-16T06:00:38+00:00",
+    "last_tmdb_attempt": "2026-12-16T06:00:39+00:00",
+    "next_retry_at": "2026-12-16T18:00:39+00:00",
     "playlist_position": 87
   },
   {
