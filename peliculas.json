@@ -1212,8 +1212,8 @@
     "match_status": "no_encontrada",
     "youtube_url": "https://www.youtube.com/watch?v=NO-obDUJLkk",
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-28T08:00:36+00:00",
-    "next_retry_at": "2026-12-28T20:00:36+00:00"
+    "last_tmdb_attempt": "2026-12-28T21:00:34+00:00",
+    "next_retry_at": "2026-12-29T09:00:34+00:00"
   },
   {
     "youtube_id": "UWOeaSfVJMw",
@@ -1317,8 +1317,8 @@
     "match_status": "no_encontrada",
     "youtube_url": "https://www.youtube.com/watch?v=pdmNUnNZzUk",
     "logo_selection_version": 3,
-    "last_tmdb_attempt": "2026-12-28T08:00:37+00:00",
-    "next_retry_at": "2026-12-28T20:00:37+00:00"
+    "last_tmdb_attempt": "2026-12-28T21:00:35+00:00",
+    "next_retry_at": "2026-12-29T09:00:35+00:00"
   },
   {
     "youtube_id": "Y3qGUko24uU",
@@ -6910,7 +6910,7 @@
     "title": "Eternals",
     "tmdb_id": 524434,
     "poster": "https://image.tmdb.org/t/p/w780/TpJj8nJrdRV6x7FgX0drjy8R8W.jpg",
-    "logo": "https://image.tmdb.org/t/p/w780/yyjTa9D1S4JMQYyUb6lA2oiokph.png",
+    "logo": "https://image.tmdb.org/t/p/w780/2DcR3qyB5Ge91oecyK6Cz1Zumvg.png",
     "backdrop": "https://image.tmdb.org/t/p/original/c6H7Z4u73ir3cIoCteuhJh7UCAR.jpg",
     "overview": "Hace millones de años, los seres cósmicos conocidos como los Celestiales comenzaron a experimentar genéticamente con los humanos. Su intención era crear individuos superpoderosos que hicieran únicamente el bien, pero algo salió mal y aparecieron los Desviantes, destruyendo y creando el caos a su paso. Ambas razas se han enfrentado en una eterna lucha de poder a lo largo de la historia. En medio de esta guerra, Ikaris y Sersi tratarán de vivir su propia historia de amor.",
     "release_date": "2021-11-03",
